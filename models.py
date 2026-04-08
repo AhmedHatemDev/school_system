@@ -2,7 +2,6 @@ from database import Base ,create_db,engine
 from sqlalchemy import Column , Integer , String , Table , ForeignKey
 from sqlalchemy.orm import relationship
 from uuid import uuid4
-import asyncio
 
 associated = Table(
     'associated',
@@ -14,7 +13,7 @@ associated = Table(
 class Student(Base):
     __tablename__ = 'students'
     id = Column(String,primary_key=True,default=lambda:str(uuid4()))
-    name = Column(String,nullable=False)
+    name = Column(String,nullable=False,unique=True)
     courses = relationship('Course',back_populates='students',secondary=associated)
 
 class Course(Base):
@@ -22,5 +21,11 @@ class Course(Base):
     id = Column(String,primary_key=True,default=lambda:str(uuid4()))
     name =Column(String,nullable=False)
     students = relationship('Student',back_populates='courses',secondary=associated)
+    teacher_id = Column(ForeignKey('teacher.id'))
+    teacher = relationship('Teacher',back_populates='courses')
 
-
+class Teacher(Base):
+    __tablename__ = 'teacher'
+    id = Column(String,primary_key=True,default=lambda:str(uuid4()))
+    name = Column(String,nullable=False)
+    courses = relationship('Course',back_populates='teacher')

@@ -1,6 +1,5 @@
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import create_async_engine , async_sessionmaker,AsyncSession
-
 DATABASE_URL = 'sqlite+aiosqlite:///./tete.db'
 
 engine =  create_async_engine(DATABASE_URL)
